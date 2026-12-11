@@ -1,0 +1,14 @@
+      # Als letzten Schritt in .github/workflows/release.yml der App einfügen (gleiche Einrückung wie die anderen Schritte).
+      # Legt die signierte APK zusätzlich öffentlich in 914n/GYTG-Updates ab, damit die App das Update findet.
+      # Test-Builds (ohne festen Schlüssel) werden nicht veröffentlicht, weil sie sich nicht drüber installieren lassen.
+      - name: In GYTG-Updates veröffentlichen
+        if: steps.key.outputs.signed == 'true'
+        env:
+          GH_TOKEN: ${{ secrets.GYTG_UPDATES_TOKEN }}
+        run: |
+          if [ -z "$GH_TOKEN" ]; then echo "GYTG_UPDATES_TOKEN fehlt – übersprungen."; exit 0; fi
+          APK="gytg-${{ steps.v.outputs.app }}-${{ steps.v.outputs.version }}.apk"
+          gh release create "$GITHUB_REF_NAME" "$APK" \
+            --repo 914n/GYTG-Updates \
+            --title "${{ steps.v.outputs.app }} ${{ steps.v.outputs.version }}" \
+            --notes "Signiert mit dem festen GYTG-Schlüssel. APK öffnen und über die installierte App installieren."

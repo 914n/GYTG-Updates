@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="gytg_update_available">Update auf %1$s verfügbar</string>
+    <string name="gytg_update_later">Später</string>
+    <string name="gytg_update_install">Laden</string>
+</resources>

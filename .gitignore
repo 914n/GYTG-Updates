@@ -1,0 +1,15 @@
+.gradle/
+.kotlin/
+build/
+local.properties
+.idea/
+*.iml
+.DS_Store
+captures/
+*.apk
+*.aab
+keystore/
+*.jks
+*.keystore
+build-log.txt
+hs_err_pid*.log
