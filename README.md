@@ -21,6 +21,12 @@ ein Release gebaut wird (siehe `release-step.yml`). Hier nie von Hand Releases a
    Der Banner zeigt nichts, solange es kein Update gibt. Er prüft höchstens einmal am Tag,
    nie in Debug-Builds, und „Später“ blendet ihn für diese Version drei Tage aus.
    „Laden“ öffnet die APK im Browser; danach fragt Android, ob installiert werden soll.
+4b. In den Einstellungen der App die Zeile mit dem Knopf „Nach Update suchen“ einsetzen:
+   ```kotlin
+   UpdateSettingsItem(app = "vault")
+   ```
+   Ein Druck sucht sofort (ohne Tages-Pause); gibt es ein Update, startet direkt der Download der APK.
+   Sonst steht dort „Version X ist aktuell“ bzw. „Keine Verbindung“.
 5. Den Schritt aus `release-step.yml` ans Ende von `.github/workflows/release.yml` hängen.
 6. Repo-Secret `GYTG_UPDATES_TOKEN` setzen: ein Fine-grained Token, der nur auf `914n/GYTG-Updates`
    „Contents: Read and write“ darf. Fehlt es, wird der Schritt übersprungen.

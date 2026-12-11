@@ -3,4 +3,13 @@
     <string name="gytg_update_available">Update to %1$s available</string>
     <string name="gytg_update_later">Later</string>
     <string name="gytg_update_install">Download</string>
+
+    <string name="gytg_update_title">Updates</string>
+    <string name="gytg_update_version">Version %1$s</string>
+    <string name="gytg_update_button">Check for update</string>
+    <string name="gytg_update_searching">Checking for updates …</string>
+    <string name="gytg_update_up_to_date">Version %1$s is up to date</string>
+    <string name="gytg_update_downloading">Downloading version %1$s. Then open the APK to install it.</string>
+    <string name="gytg_update_debug">Test build: updates only via GitHub</string>
+    <string name="gytg_update_failed">No connection. Please try again later.</string>
 </resources>
